@@ -1,0 +1,194 @@
+.chrome {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  pointer-events: none;
+}
+
+.impress-enabled { pointer-events: none; }
+.impress-enabled #impress,
+.hint,
+.brand,
+.tools,
+.dock { pointer-events: auto; }
+
+.brand,
+.tools,
+.dock {
+  pointer-events: auto;
+}
+
+.brand {
+  position: absolute;
+  top: 22px;
+  left: 28px;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.brand__mark {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.04em;
+}
+
+.brand__mark span { color: var(--cyan); }
+
+.brand__scene {
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+.tools {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.langs {
+  display: flex;
+  padding: 4px;
+  border: 1px solid rgba(220, 229, 239, 0.2);
+  border-radius: 999px;
+  background: rgba(7, 22, 41, 0.55);
+  backdrop-filter: blur(12px);
+}
+
+.langs button,
+.icon-btn,
+.dock button {
+  border: 0;
+  background: transparent;
+  color: var(--grey);
+  cursor: pointer;
+}
+
+.langs button {
+  min-width: 42px;
+  height: 32px;
+  border-radius: 999px;
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.langs button[aria-pressed="true"] {
+  background: var(--electric);
+  color: var(--white);
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid rgba(220, 229, 239, 0.2);
+  background: rgba(7, 22, 41, 0.55);
+  backdrop-filter: blur(12px);
+}
+
+.icon-btn .icon { width: 18px; height: 18px; }
+
+.dock {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(220, 229, 239, 0.16);
+  background: rgba(7, 22, 41, 0.62);
+  backdrop-filter: blur(14px);
+}
+
+.dock button {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+}
+
+.dock button:hover,
+.icon-btn:hover,
+.langs button:hover { color: var(--white); }
+
+.dots {
+  display: flex;
+  gap: 8px;
+}
+
+.dots button {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border-radius: 99px;
+  background: rgba(220, 229, 239, 0.35);
+}
+
+.dots button[aria-current="true"] {
+  width: 26px;
+  background: var(--cyan);
+}
+
+.progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(220, 229, 239, 0.12);
+  pointer-events: none;
+}
+
+.progress > span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--electric), var(--cyan));
+}
+
+.hint {
+  position: fixed;
+  z-index: 31;
+  left: 50%;
+  bottom: 78px;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(7, 22, 41, 0.7);
+  border: 1px solid rgba(57, 191, 255, 0.28);
+  color: var(--grey);
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  transition: opacity 0.6s ease;
+}
+
+.hint.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chrome button:focus-visible,
+.hint:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+@media (max-width: 800px) {
+  .brand__scene { display: none; }
+  .hint { max-width: 80vw; text-align: center; }
+}

@@ -1,0 +1,196 @@
+@font-face {
+  font-family: "Manrope";
+  src: url("../vendor/fonts/Manrope-Variable.ttf") format("truetype");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../vendor/fonts/SourceSans3-Variable.ttf") format("truetype");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --navy: #071629;
+  --blue: #0b1f38;
+  --electric: #2196f3;
+  --cyan: #39bfff;
+  --white: #ffffff;
+  --grey: #dce5ef;
+  --line: rgba(57, 191, 255, 0.38);
+  --glass: rgba(7, 22, 41, 0.72);
+  --display: "Manrope", "Avenir Next", "Segoe UI", sans-serif;
+  --text: "Source Sans 3", "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--navy);
+  color: var(--white);
+  font-family: var(--text);
+  font-size: 22px;
+  line-height: 1.4;
+}
+
+html:not(.is-ready) body { visibility: hidden; }
+
+body {
+  overflow: hidden;
+}
+
+img { max-width: 100%; }
+
+button, a { font: inherit; color: inherit; }
+
+.step {
+  width: 1920px;
+  height: 1080px;
+  opacity: 1;
+}
+
+.impress-enabled .step {
+  opacity: 1;
+  transition: none;
+}
+
+.impress-enabled .step.step--cam {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.frame {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--navy);
+  color: var(--white);
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.bg--garage { background-image: linear-gradient(180deg, rgba(7, 22, 41, 0.2), rgba(7, 22, 41, 0.35)), url("../assets/backgrounds/garage.jpg"); }
+.bg--problems { background-image: url("../assets/backgrounds/problems.jpg"); }
+.bg--digital { background-image: url("../assets/backgrounds/digital.jpg"); }
+.bg--leasing { background-image: url("../assets/backgrounds/leasing.jpg"); }
+.bg--new { background-image: url("../assets/backgrounds/new-fleet.jpg"); }
+.bg--existing { background-image: url("../assets/backgrounds/existing.jpg"); }
+
+.veil {
+  position: absolute;
+  inset: 0;
+}
+
+.veil--bottom {
+  background: linear-gradient(180deg, rgba(7, 22, 41, 0.05) 18%, rgba(7, 22, 41, 0.55) 58%, rgba(7, 22, 41, 0.94) 100%);
+}
+
+.veil--left {
+  background: linear-gradient(90deg, rgba(7, 22, 41, 0.96) 0%, rgba(7, 22, 41, 0.9) 46%, rgba(7, 22, 41, 0.62) 72%, rgba(7, 22, 41, 0.28) 100%);
+}
+
+.veil--dark {
+  background:
+    radial-gradient(ellipse at 20% 40%, rgba(33, 150, 243, 0.12), transparent 42%),
+    linear-gradient(180deg, rgba(5, 12, 22, 0.72), rgba(5, 12, 22, 0.88));
+}
+
+.veil--hub {
+  background:
+    radial-gradient(ellipse at 70% 50%, rgba(33, 150, 243, 0.16), transparent 46%),
+    linear-gradient(180deg, rgba(7, 22, 41, 0.78), rgba(7, 22, 41, 0.9));
+}
+
+.veil--space {
+  background:
+    radial-gradient(ellipse at center, rgba(7, 22, 41, 0.35), rgba(7, 22, 41, 0.86) 72%);
+}
+
+.pad {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  padding: 88px 96px 136px;
+}
+
+.kicker {
+  margin: 0 0 18px;
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.headline {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 650;
+  font-size: 68px;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  max-width: 15em;
+  text-shadow: 0 10px 30px rgba(7, 22, 41, 0.35);
+}
+
+.headline--xl {
+  font-size: 76px;
+  max-width: 14em;
+}
+
+.headline--m {
+  font-size: 52px;
+  max-width: 16em;
+}
+
+html[lang="de"] .headline { font-size: 58px; }
+html[lang="de"] .headline--xl { font-size: 64px; }
+html[lang="de"] .headline--m { font-size: 44px; }
+html[lang="tr"] .headline { font-size: 60px; }
+html[lang="tr"] .headline--xl { font-size: 66px; }
+
+.support, .lead {
+  margin: 22px 0 0;
+  max-width: 34em;
+  color: var(--grey);
+  font-size: 26px;
+  line-height: 1.4;
+  font-weight: 400;
+}
+
+.icon {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 auto;
+  stroke: currentColor;
+  fill: none;
+}
+
+.unsupported {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  padding: 48px;
+  background: var(--navy);
+}
+
+.impress-not-supported .unsupported { display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hint, .zone, .orbit, .services .kicker { transition: none !important; }
+}
